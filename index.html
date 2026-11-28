@@ -3179,7 +3179,7 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
     if(!SYNC_ON())return Promise.resolve();
     return api('/state').then(function(j){
       if(j._s===401){SYNC_MSG='여행 코드가 맞지 않아요. 다시 넣어 주세요.';try{localStorage.removeItem('wp_trip');}catch(e){}rerenderSync();return;}
-      if(j._s!==200){SYNC_MSG='서버에 연결하지 못했어요. 잠시 뒤 다시 해 볼게요.';return;}
+      if(j._s!==200){SYNC_MSG='서버에 연결하지 못했어요. 잠시 뒤 다시 해 볼게요.';rerenderSync();return;}
       SYNC_IN=true;
       var loc=items(),srv=j.items||{},me=ME(),push=[];
       if(first){Object.keys(loc).forEach(function(id){var it=loc[id];if(it.v&&it.v[me]&&!(srv[id]&&srv[id].v&&srv[id].v[me]))push.push(it);});}
@@ -3193,7 +3193,7 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
       api('/docs').then(function(dj){if(dj._s===200&&dj.docs){var loc=ldb('wp_docs',[]),keep=loc.filter(function(x){return x.local;}),mine={};loc.forEach(function(x){mine[x.id]=x;});sdb('wp_docs',keep.concat(dj.docs.map(function(x){var m=mine[x.id];return (m&&typeof m.img==='string')?Object.assign({},x,{img:m.img}):x;})));}}).catch(function(){});
       push.forEach(function(it){syncHeart(it.id,{k:it.k,t:it.t,c:it.c,val:true,memo:(it.m&&it.m[me])||''});});
       rerenderSync();
-    }).catch(function(){SYNC_MSG='인터넷 연결을 확인해 주세요. 이 휴대폰에는 저장돼 있어요.';SYNC_IN=false;});
+    }).catch(function(){SYNC_MSG='인터넷 연결을 확인해 주세요. 이 휴대폰에는 저장돼 있어요.';SYNC_IN=false;rerenderSync();});
   }
   function syncHeart(id,b){
     if(!SYNC_ON())return;b.id=id;b.who=b.who||ME();
@@ -3209,7 +3209,7 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
   }
   document.addEventListener('click',function(e){
     var t=e.target.closest&&e.target.closest('#trip-go,#trip-off,#trip-now');if(!t)return;
-    if(t.id==='trip-go'){var v=(document.getElementById('trip-in')||{}).value||'';v=v.trim();if(v.length<6){SYNC_MSG='코드를 다시 확인해 주세요.';rerenderSync();return;}
+    if(t.id==='trip-go'){var cd=t.closest('.sync')||document,ti=cd.querySelector('#trip-in'),v=(ti||{}).value||'';v=v.trim();if(v.length<6){SYNC_MSG='코드를 다시 확인해 주세요.';rerenderSync();return;}
       try{localStorage.setItem('wp_trip',v);}catch(_){}SYNC_MSG='연결하는 중이에요…';rerenderSync();syncPull(true);}
     else if(t.id==='trip-off'){if(!confirm('이 휴대폰의 서버 연결을 끊을까요? (저장된 내용은 남아요)'))return;try{localStorage.removeItem('wp_trip');}catch(_){}SYNC_MSG='연결을 끊었어요.';rerenderSync();}
     else{SYNC_MSG='맞추는 중이에요…';rerenderSync();syncPull(false);}
