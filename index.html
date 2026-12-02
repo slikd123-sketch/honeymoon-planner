@@ -3192,7 +3192,7 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
   function api(path,opt){opt=opt||{};opt.headers=Object.assign({'Content-Type':'application/json','X-Trip':tripCode()},opt.headers||{});return fetch(API+path,opt).then(function(r){return r.json().then(function(j){j._s=r.status;return j;});});}
   function syncCard(){
     if(!SYNC_ON())return '<div class="pl-card sync"><h3>'+ic('share')+' 둘이 같이 보기 (서버 연결)</h3><div class="vz1 sm">우리 여행 코드를 한 번 넣으면 ♥·메모·일정이 둘의 휴대폰에 자동으로 맞춰져요. 카톡으로 코드를 주고받지 않아도 돼요.</div>'
-      +'<div class="sync-row"><input class="memo" id="trip-in" type="password" autocomplete="off" placeholder="우리 여행 코드" aria-label="우리 여행 코드"><button type="button" class="btn" id="trip-go">'+ic('check')+' 연결하기</button></div><div class="muted" id="trip-msg" role="status" style="font-size:12.5px">'+esc(SYNC_MSG)+'</div></div>';
+      +'<div class="sync-row"><input class="memo" id="trip-in" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="우리 여행 코드" aria-label="우리 여행 코드"><button type="button" class="btn" id="trip-go">'+ic('check')+' 연결하기</button></div><div class="muted" id="trip-msg" role="status" style="font-size:12.5px">'+esc(SYNC_MSG)+'</div></div>';
     return '<div class="pl-card sync on"><h3>'+ic('check')+' 둘이 같이 보는 중</h3><div class="vz1 sm">♥·메모·일정이 자동으로 맞춰져요.'+(SYNC_AT?' 마지막으로 맞춘 때 <b class="nm">'+esc(SYNC_AT)+'</b>':'')+'</div><div class="muted" style="font-size:12.5px">'+esc(SYNC_MSG)+'</div><div class="cx"><button type="button" class="cxi sm" id="trip-now" style="border:0;cursor:pointer;font:inherit">지금 맞추기</button><button type="button" class="cxi sm" id="trip-off" style="border:0;cursor:pointer;font:inherit">이 휴대폰 연결 끊기</button></div></div>';
   }
   function rerenderSync(){var h=location.hash.slice(1),y=window.scrollY;if(h==='saved')window.renderPlan();else if(h==='sched')window.renderSched();else if(h==='flights'&&window.renderFlightCards)window.renderFlightCards();else if(h==='budget')homeBud();else if(h==='stay-maldives'&&window.renderStay)window.renderStay('maldives');else if(h==='home'||h===''){homeBiz();homeBud();}
@@ -3201,7 +3201,7 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
   function syncPull(first){
     if(!SYNC_ON())return Promise.resolve();
     return api('/state').then(function(j){
-      if(j._s===401){SYNC_MSG='여행 코드가 맞지 않아요. 다시 넣어 주세요.';try{localStorage.removeItem('wp_trip');}catch(e){}rerenderSync();return;}
+      if(j._s===401){SYNC_MSG='서버가 코드가 틀렸다고 해요. 대문자·소문자가 맞는지, 앞뒤 글자가 빠지지 않았는지 확인해 주세요.';try{localStorage.removeItem('wp_trip');}catch(e){}rerenderSync();return;}
       if(j._s!==200){SYNC_MSG='서버에 연결하지 못했어요. 잠시 뒤 다시 해 볼게요.';rerenderSync();return;}
       SYNC_IN=true;
       var loc=items(),srv=j.items||{},me=ME(),push=[];
@@ -3232,8 +3232,13 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
   }
   document.addEventListener('click',function(e){
     var t=e.target.closest&&e.target.closest('#trip-go,#trip-off,#trip-now');if(!t)return;
-    if(t.id==='trip-go'){var cd=t.closest('.sync')||document,ti=cd.querySelector('#trip-in'),v=(ti||{}).value||'';v=v.trim();if(v.length<6){SYNC_MSG='코드를 다시 확인해 주세요.';rerenderSync();return;}
-      try{localStorage.setItem('wp_trip',v);}catch(_){}SYNC_MSG='연결하는 중이에요…';rerenderSync();syncPull(true);}
+    if(t.id==='trip-go'){var cd=t.closest('.sync')||document,ti=cd.querySelector('#trip-in'),v=(ti||{}).value||'';
+      // 휴대폰 키보드가 넣는 공백·보이지 않는 글자 빼기 (2026-12-02)
+      v=String(v).normalize('NFC').replace(/[\s\u200B-\u200D\uFEFF]/g,'');
+      if(!v){SYNC_MSG='코드를 넣어 주세요.';rerenderSync();return;}
+      if(/[^\x21-\x7E]/.test(v)){SYNC_MSG='코드에 한글이나 특수 기호가 들어갔어요. 키보드를 영문으로 바꿔 다시 넣어 주세요.';rerenderSync();return;}
+      try{localStorage.setItem('wp_trip',v);}catch(_){}SYNC_MSG='연결하는 중이에요…';rerenderSync();
+      var p=syncPull(true);if(p&&p.catch)p.catch(function(){SYNC_MSG='서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.';rerenderSync();});}
     else if(t.id==='trip-off'){if(!confirm('이 휴대폰의 서버 연결을 끊을까요? (저장된 내용은 남아요)'))return;try{localStorage.removeItem('wp_trip');}catch(_){}SYNC_MSG='연결을 끊었어요.';rerenderSync();}
     else{SYNC_MSG='맞추는 중이에요…';rerenderSync();syncPull(false);}
   });
