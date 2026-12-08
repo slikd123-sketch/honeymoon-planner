@@ -2245,7 +2245,7 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
         +((V.urls||[]).length?'<div class="trsrc">'+V.urls.slice(0,5).map(function(u,k){return '<a class="muted krd-src" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">후기 '+(k+1)+' &#8599;</a>';}).join('')+'</div>':'')):'';
       var hv=rhGet(r.id);return '<div class="pl-card agcard" id="'+(NEW===2?'agt-':'ags-')+esc(r.id)+'"'+((!NEW&&((AGF==='fav'&&!(hv.A||hv.B))||(AGF==='both'&&!(hv.A&&hv.B))))||(NEW!==1&&AGA!=='all'&&(r.agency||'기타')!==AGA)?' hidden':'')+'>'
         +'<div class="trc-h"><span class="rk">'+(ri+1)+'</span><div class="trc-t"><b>'+esc(r.ko)+(r.open?'<em class="agop">'+esc(/^\d{4}$/.test(r.open)?r.open+' 개장':(r.open.length>24?((r.open.match(/\d{4}/)||[''])[0]+' 개장'):r.open))+'</em>':'')+'</b><small>'+esc(r.en)+'</small></div><span class="agn'+(r.agency==='투어민'?' b':'')+'">'+esc(r.agency||'')+'</span></div>'
-        +gal
+        +gal+ggalHtml(r)
         +'<div class="agkey"><div><small>1박 2인 · '+(NEW?'아고다':'견적')+'</small><b>'+(lo4(r)<9e12?'약 '+agMan(Math.round(lo4(r)/4)):'-')+'</b></div><div><small>이동</small><b>'+esc(((MV[r.mv]||[''])[0])||String(r.move||'-').split(/[ ·,(]/)[0])+'</b></div><div><small>식사</small><b>'+(NEW?(/올인클|All.?Inclusive/i.test((r.plan||'')+JSON.stringify(AR.map(function(a){return a.meal_level||'';})))?'올인클':'확인'):'올인클')+'</b></div><div><small>아고다</small><b>'+(ag.score?esc(String(ag.score)):'-')+'</b></div></div>'
         +rhRow(r)+ag2Row(r)
         +'<details class="agmore"><summary><span>자세히 보기</span><small>가격표 · 후기 · 시설 · 특전</small></summary><div class="agmore-b">'
@@ -2258,7 +2258,7 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
         +acc('check','올인클에 포함된 것'+(NEW&&r.plan?' · '+esc(r.plan):''),ul((r.ai||[]).concat(r.dai||[])))
         +acc('star','허니문 특전',ul(r.hm))
         +acc('info','알아둘 점',ul((r.note||[]).concat((r.mv==='sea'||r.mv==='dom')?[NEW?'아고다 가격엔 보통 수상비행기·국내선 이동비가 빠져 있어요':'아고다 가격은 보통 수상비행기·국내선 이동비가 빠져 있어요 (여행사 가격은 이동 포함)']:[])))
-        +ggalHtml(r)+'<div class="agbtn">'+(NEW&&r.official?'<a class="btn agq" href="'+esc(r.official)+'" target="_blank" rel="noopener noreferrer">'+ic('info',15)+' 공식 사이트</a>':'')+(ag.url?'<a class="btn krd-ag tr-ag" href="'+esc(ag.url)+'" target="_blank" rel="noopener noreferrer">'+ic('bed',15)+' 아고다</a>':'')
+        +'<div class="agbtn">'+(NEW&&r.official?'<a class="btn agq" href="'+esc(r.official)+'" target="_blank" rel="noopener noreferrer">'+ic('info',15)+' 공식 사이트</a>':'')+(ag.url?'<a class="btn krd-ag tr-ag" href="'+esc(ag.url)+'" target="_blank" rel="noopener noreferrer">'+ic('bed',15)+' 아고다</a>':'')
         +(r.quote?'<a class="btn agq" href="'+esc(r.quote[1])+'"'+(/^https?:/.test(r.quote[1])?' target="_blank" rel="noopener noreferrer"':'')+'>'+ic('list',15)+' '+esc(r.agency)+' '+esc(/PDF|견적/.test(r.quote[0])?'견적서':'제안서')+'</a>':'')+'</div>'
         +'</div></details>'
         +'</div>';}).join('');
