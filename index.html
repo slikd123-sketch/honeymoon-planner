@@ -2256,7 +2256,7 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
         +(r.pt?(r.pt.perks||[]).map(function(k){return '<div class="ptpk"><b>'+ic('spark',13)+'팜투어 '+esc(k.h.replace(/^팜투어\s*/,''))+'</b><ul>'+k.it.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';}).join('')+acc('list','팜투어 소개',ul(r.pt.feats)):'')
         +rev26Html(r)
         +(BO?'':acc('clock','아고다 가격 변화 ('+esc(((r.agoda||{}).prev||{}).checked||'')+' → '+esc((r.agoda||{}).checked||'')+')',agTrendRows(r,agFor)))
-        +acc('heart',(r.rev26?'예전 조사 후기 · ':'')+(V.src?'투숙 후기 ('+esc(V.src)+' · 한국어 후기 없음)':'한국인 신혼여행 후기'),rev)
+        +(r.rev26?'':acc('heart',(V.src?'투숙 후기 ('+esc(V.src)+' · 한국어 후기 없음)':'한국인 신혼여행 후기'),rev))
         +acc('fork','부대시설 · 식당 · 스파',fac.join('')||'<div class="agph">조사 중</div>')
         +acc('check','올인클에 포함된 것'+(NEW&&r.plan?' · '+esc(r.plan):''),ul((r.ai||[]).concat(r.dai||[])))
         +acc('star','허니문 특전',ul(r.hm))
@@ -2288,18 +2288,27 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
     var g=e.target.closest&&e.target.closest('[data-ptgo]');if(g){e.preventDefault();var s=g.getAttribute('data-ptgo').split('|');PTV='q';try{localStorage.setItem('wp_ptv','q');}catch(_){}if(typeof AGA!=='undefined'){AGA='all';}
       var go=function(){var c=document.getElementById(s[1]);if(c)window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-70);};
       if(location.hash!=='#'+s[0]){location.hash='#'+s[0];setTimeout(go,450);}else{window.renderStay('maldives');setTimeout(go,60);}}});
+  var R26={};
   function rev26Html(r){var V=r.rev26;if(!V)return '';var li=function(a){return (a||[]).filter(Boolean).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');};
-    var chips=function(a,c,icn){return (a||[]).filter(Boolean).map(function(x){return '<span class="trx '+c+'">'+esc(x)+'</span>';}).join('');};
+    var chips=function(a,c){return (a||[]).filter(Boolean).map(function(x){return '<span class="trx '+c+'">'+esc(x)+'</span>';}).join('');};
     var P=(V.posts||[]).filter(function(p){return p&&p.url;});
-    var sec=function(t,a){a=(a||[]).filter(Boolean);return a.length?'<div class="r26s"><b>'+t+'</b><ul>'+li(a)+'</ul></div>':'';};
+    var ul2=function(a){a=(a||[]).filter(Boolean);return a.length?'<div class="r26s"><ul>'+li(a)+'</ul></div>':'';};
     var sc=[];if(V.ta&&V.ta.score)sc.push('트립어드바이저 '+V.ta.score+(V.ta.n?' ('+Number(V.ta.n).toLocaleString('ko-KR')+'개)':''));if(V.google&&V.google.score)sc.push('구글 '+V.google.score+(V.google.n?' ('+Number(V.google.n).toLocaleString('ko-KR')+'개)':''));
+    var S=[],gb=((V.good||[]).length?'<div class="trr"><div class="trc-pl ok">'+ic('check',13)+'좋아요</div><div class="trxs">'+chips(V.good,'ok')+'</div></div>':'')+((V.bad||[]).length?'<div class="trr"><div class="trc-pl wn">'+ic('warn',13)+'아쉬워요</div><div class="trxs">'+chips(V.bad,'wn')+'</div></div>':'');
+    gb&&S.push(['gb','좋아요·아쉬워요',gb]);
+    [['tip','팁',V.tips],['food','식사',V.food],['villa','빌라',V.villa],['ext','더 낸 돈',V.extra]].forEach(function(x){var h=ul2(x[2]);h&&S.push([x[0],x[1],h]);});
+    var en=((V.egood||[]).length||(V.ebad||[]).length||sc.length)?'<div class="r26s">'+(sc.length?'<b>'+esc(sc.join(' · '))+'</b>':'')+((V.egood||[]).length?'<div class="trxs">'+chips(V.egood,'ok')+'</div>':'')+((V.ebad||[]).length?'<div class="trxs" style="margin-top:4px">'+chips(V.ebad,'wn')+'</div>':'')+'</div>':'';
+    en&&S.push(['en','해외 후기',en]);
+    var src=(P.length?'<div class="trsrc">'+P.slice(0,8).map(function(p,k){return '<a class="muted krd-src" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc((p.date||'').slice(2,7).replace('-','.')||('후기 '+(k+1)))+(p.villa?' '+esc(String(p.villa).slice(0,10)):'')+' &#8599;</a>';}).join('')+'</div>':'')
+      +((V.eurls||[]).length?'<div class="trsrc">'+V.eurls.slice(0,5).map(function(u,k){return '<a class="muted krd-src" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">해외 '+(k+1)+' &#8599;</a>';}).join('')+'</div>':'');
+    src&&S.push(['src','출처',src]);
+    var cur=R26[r.id];if(!S.some(function(s){return s[0]===cur;}))cur=S.length?S[0][0]:'';
     return '<div class="r26"><div class="r26h">'+ic('heart',14)+'<b>2026년 후기</b><small>네이버 블로그 '+P.length+'개'+(V.checked?' · '+esc(V.checked)+' 조사':'')+'</small></div>'
-      +((V.good||[]).length?'<div class="trr"><div class="trc-pl ok">'+ic('check',13)+'좋아요</div><div class="trxs">'+chips(V.good,'ok')+'</div></div>':'')
-      +((V.bad||[]).length?'<div class="trr"><div class="trc-pl wn">'+ic('warn',13)+'아쉬워요</div><div class="trxs">'+chips(V.bad,'wn')+'</div></div>':'')
-      +sec('다녀온 사람 팁',V.tips)+sec('식사',V.food)+sec('빌라',V.villa)+sec('현지에서 더 낸 돈',V.extra)
-      +((V.egood||[]).length||(V.ebad||[]).length||sc.length?'<div class="r26s"><b>해외 후기 (2026)'+(sc.length?' · '+esc(sc.join(' · ')):'')+'</b>'+((V.egood||[]).length?'<div class="trxs">'+chips(V.egood,'ok')+'</div>':'')+((V.ebad||[]).length?'<div class="trxs" style="margin-top:4px">'+chips(V.ebad,'wn')+'</div>':'')+'</div>':'')
-      +(P.length?'<div class="trsrc">'+P.slice(0,8).map(function(p,k){return '<a class="muted krd-src" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">'+esc((p.date||'').slice(2,7).replace('-','.')||('후기 '+(k+1)))+(p.villa?' '+esc(String(p.villa).slice(0,10)):'')+' &#8599;</a>';}).join('')+'</div>':'')
-      +((V.eurls||[]).length?'<div class="trsrc">'+V.eurls.slice(0,5).map(function(u,k){return '<a class="muted krd-src" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">해외 '+(k+1)+' &#8599;</a>';}).join('')+'</div>':'')+'</div>';}
+      +(S.length>1?'<div class="fct-tabs" role="group" aria-label="후기 고르기">'+S.map(function(s){return '<button type="button" data-r26="'+esc(r.id)+'|'+s[0]+'" aria-pressed="'+(s[0]===cur)+'">'+s[1]+'</button>';}).join('')+'</div>':'')
+      +S.map(function(s){return '<div class="fct-sec'+(s[0]===cur?' on':'')+'" data-r26s="'+s[0]+'">'+s[2]+'</div>';}).join('')+'</div>';}
+  document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-r26]');if(!b)return;var box=b.closest('.r26');if(!box)return;var q=b.getAttribute('data-r26').split('|');R26[q[0]]=q[1];
+    box.querySelectorAll('[data-r26]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+    box.querySelectorAll('[data-r26s]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-r26s')===q[1]);});});
   var FCT={},FCR={};
   function finCt(C,key){if(!C.rooms&&!C.dining)return '';key=key||C.id||'x';var h='';
     if(C.rooms)h+='<div class="fct-rm">'+C.rooms.map(function(x){return '<span><b>'+esc(x[0])+'</b> '+x[1]+'박</span>';}).join('<i>+</i>')+'</div>';
