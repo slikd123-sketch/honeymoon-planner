@@ -2385,7 +2385,9 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
     var cur=FCT[key];if(!S.some(function(s){return s[0]===cur;}))cur=S.length?S[0][0]:'';
     if(S.length)h+='<div class="fct-tabs" role="group" aria-label="보고 싶은 내용 고르기">'+S.map(function(s){return '<button type="button" data-fct="'+esc(key)+'|'+s[0]+'" aria-pressed="'+(s[0]===cur)+'">'+s[1]+'</button>';}).join('')+'</div>'
       +S.map(function(s){return '<div class="fct-sec'+(s[0]===cur?' on':'')+'" data-sk="'+s[0]+'">'+s[2]+'</div>';}).join('');
-    if(C.src)h+='<small class="fct-s"><b>출처</b>'+[C.src,C.src2].filter(Boolean).join(' · ').split(' · ').map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</small>';
+    var PL=function(x,t){if(!C.pdfs)return t;var i=/가격표/.test(x)?1:/스파/.test(x)?2:0;return '<a href="'+esc(C.pdfs[i][1])+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';};
+    if(C.pdfs)h=h.split('공식 PDF').join(PL('','공식 PDF'));
+    if(C.src)h+='<small class="fct-s"><b>출처</b>'+[C.src,C.src2].filter(Boolean).join(' · ').split(' · ').map(function(x){return '<span>'+(/PDF/.test(x)?PL(x,esc(x)):esc(x))+'</span>';}).join('')+'</small>';
     return h;}
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fct],[data-fcr]');if(!b)return;var box=b.closest('.fin-ct');if(!box)return;
     if(b.hasAttribute('data-fct')){var q=b.getAttribute('data-fct').split('|');FCT[q[0]]=q[1];
