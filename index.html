@@ -2292,7 +2292,7 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
     L.forEach(function(x){var m=String(x).match(/^(.{0,20}특전)\s*(?:\(([^)]*)\))?\s*:\s*(.+)$/),c=String(x).match(/^조건\s*:\s*(.+)$/);
       if(c){cd0=c[1];return;}var g=m?m[1]:(r.agency?r.agency+' 견적':'특전'),it=m?m[3]:x;if(!(g in gi)){gi[g]=G.length;G.push({g:g,c:'',i:[]});}var o=G[gi[g]];if(m&&m[2])o.c=m[2];o.i.push(it);});
     if(cd0&&G.length)G[0].c=G[0].c||cd0;
-    return '<div class="fin-hm"><div class="fin-hmh">'+ic('star',14)+'<b>'+esc(r.ko)+' 허니문 특전</b></div>'+G.map(function(o){return '<div class="fin-hmg"><b>'+esc(o.g)+'</b>'+(o.c?'<small>조건: '+esc(o.c)+'</small>':'')+'<ul>'+o.i.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';}).join('')+'</div>';}
+    return '<div class="fin-hm"><div class="fin-hmh">'+ic('star',14)+'<b>'+esc(r.ko)+' 허니문 특전</b></div>'+G.map(function(o){return '<div class="fin-hmg"><b>'+esc(/견적$/.test(o.g)?'여행사 '+o.g.replace(/ 견적$/,'')+' 견적서'+(r.qdate?'('+r.qdate+')':'')+'에 적힌 특전':/^허니문리조트/.test(o.g)?'여행사 허니문리조트가 주는 특전'+(r.qdate?' ('+r.qdate+' 견적서)':''):/^리조트/.test(o.g)?r.ko+' 리조트가 직접 주는 특전':/견적$/.test(o.g)?'여행사 '+o.g.replace(/ 견적$/,'')+' 견적서'+(r.qdate?'('+r.qdate+')':'')+'에 적힌 특전':o.g)+'</b>'+(o.c?'<small>조건: '+esc(o.c)+'</small>':'')+'<ul>'+o.i.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>';}).join('')+'</div>';}
   var R26={};
   function rev26Html(r){var V=r.rev26;if(!V)return '';var li=function(a){return (a||[]).filter(Boolean).map(function(x){return '<li>'+esc(x)+'</li>';}).join('');};
     var chips=function(a,c){return (a||[]).filter(Boolean).map(function(x){return '<span class="trx '+c+'">'+esc(x)+'</span>';}).join('');};
