@@ -32,12 +32,12 @@ const until=dt=>Math.round((dt-today0())/DAY);
 
 /* 저장: 이 휴대폰에만 */
 const KEY='hm3.v1';
-const base=()=>({done:{},who:{},meal:{},tour:{},own:{},eat:{},sgx:{},night:'',sg:'',cls:'b',ret:'14:55',extra:{},target:'',exp:[],mem:{},wish:[],pack:{},packx:[],theme:'auto',hide:0,asked:{},sug:0,ord:'bsw',sl:{}});
+const base=()=>({done:{},who:{},meal:{},tour:{},own:{},eat:{},sgx:{},night:'',sg:'',cls:'b',ret:'14:55',extra:{},target:'',exp:[],mem:{},wish:[],pack:{},packx:[],theme:'auto',hide:0,asked:{},sug:0,ord:'bsw',sl:{},seat:{},alert:''});
 let S=base(),saveFail=0,U=null,tt;
 let FIRST=1;try{const j=localStorage.getItem(KEY);if(j){S=Object.assign(base(),JSON.parse(j));FIRST=0}}catch(e){}
 /* 12/24 방 순서 기본값: 비치 → 슬라이드 → 워터 (끌어서 바꿔요) */
 if(!S.ordv){if(!S.ord)S.ord='bsw';S.done.alt=1;S.ordv=1}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveFail=0}catch(e){saveFail=1;toast('저장하지 못했어요. 사진이 많으면 몇 장 지워 주세요.')}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));saveFail=0}catch(e){saveFail=1;toast('저장하지 못했어요. 사진이 많으면 몇 장 지워 주세요.')}if(window.syncSoon)syncSoon()};
 const toast=(m,undo)=>{const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${undo?'<button data-a="undo">되돌리기</button>':''}`;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),undo?6000:2600)};
 const change=(fn,msg)=>{U=JSON.stringify(S);fn();save();draw(1);if(msg&&!saveFail)toast(msg,1)};
 const V={ph:null,day:null,see:'전체',eat:'전체',rest:0,hotel:null,mem:0,plan:'all'};
@@ -162,12 +162,18 @@ const ASK=['방을 옮길 때 짐도 옮겨 주나요?','그린택스 1인 1박 
 const RESORT=C.alt.pp_usd*2;
 const ourOut=()=>(S.cls==='b'?F.biz:F.eco).find(x=>x.dep==='11:05'&&x.air.startsWith('싱가포르'));
 const outP=()=>{const f=ourOut();return f.base||f.price},retP=()=>F.ret[0].price;
+/* 좌석 옵션: 싱가포르항공 공식 요금표 (1인 1구간, USD) */
+const SEATO=[['','안 함',0],['std','일반석 지정',15],['fwd','앞쪽 좌석',25],['xl','다리 넓은 자리',60]],SEATO2=SEATO.concat([['pe','프리미엄 이코노미 좌석',60],['pexl','프리미엄 이코노미 다리 넓은 자리',90]]);
+const SEGS=[['o1','인천 → 싱가포르','10/11',SEATO],['o2','싱가포르 → 말레','10/11',SEATO2],['r1','말레 → 싱가포르','10/17',SEATO],['r2','싱가포르 → 인천','10/20',SEATO]];
+const segOn=g=>!(S.cls==='b'&&g[0][0]==='o');
+const seatUSD=()=>SEGS.reduce((a,g)=>{if(!segOn(g))return a;const o=g[3].find(x=>x[0]===(S.seat[g[0]]||''));return a+(o?o[2]:0)*2},0);
+const airTotal=()=>(outP()+retP())*2+seatUSD()*FX.USD;
 const series=()=>F.hist.map(h=>{const o=S.cls==='b'?h.ob:h.oyb;return {d:h.d,v:o&&h.ret?(o+h.ret)*2:0}}).filter(x=>x.v);
 function money(){
  const n1=pick(D.night1,S.night),n1p=n1?n1.rooms[0].krw:Math.min(...D.night1.map(h=>h.rooms[0].krw)),sg=pick(D.sgh,S.sg),sgp=(sg||D.sgh[0]).rooms[0].night*3,px=paidUSD(),p=px.reduce((a,x)=>a+x[1],0);
  return [
   {k:'resort',n:'메이야푸시 5박',v:RESORT*FX.USD,s:`$${RESORT.toLocaleString()}, 수상비행기 포함`,st:'계약',c:'#D9480F'},
-  {k:'air',n:'항공권 두 사람',v:(outP()+retP())*2,s:`갈 때 ${S.cls==='b'?'비즈니스':'이코노미'}, 올 때 이코노미`,st:S.done.out&&S.done.ret?'결제':'오늘 값',c:'#2F5BD8',h:'#flights'},
+  {k:'air',n:'항공권 두 사람',v:airTotal(),s:`갈 때 ${S.cls==='b'?'비즈니스':'이코노미'}, 올 때 이코노미${seatUSD()?`, 좌석 $${seatUSD()}`:''}`,st:S.done.out&&S.done.ret?'결제':'오늘 값',c:'#2F5BD8',h:'#flights'},
   {k:'sg',n:'싱가포르 3박',v:sgp,s:sg?sg.ko:'가장 싼 호텔 기준',st:sg?(S.done.sg?'예약':'고름'):'예상',c:'#5F3DC4',h:'#hotel'},
   {k:'n1',n:'첫날 밤 1박',v:n1p,s:n1?n1.ko:'가장 싼 숙소 기준',st:n1?(S.done.n1?'예약':'고름'):'예상',c:'#5B6170',h:'#night'},
   ...(p?[{k:'px',n:'리조트 추가 요금',v:p*FX.USD,s:px.map(x=>`${x[0]} $${x[1]}`).join(', '),st:'추가',c:'#C2255C',h:'#plan'}]:[]),

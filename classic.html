@@ -1597,7 +1597,7 @@ var FD=[{"c":"maldives","n":"몰디브","d":"out","dep":"09/05|12:20","arr":"09/
   var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
   var memStore={};
   function ldb(k,d){var v=LS.get(k,undefined);if(v!==undefined)return v;return memStore[k]!==undefined?memStore[k]:d;}
-  var SYNC_X=['wp_budget','wp_bk','wp_ck','wp_alert','wp_plan','my_resorts'];
+  var SYNC_X=['wp_budget','wp_bk','wp_ck','wp_alert','wp_plan','my_resorts','hm3.sync'];
   function sdb(k,v){memStore[k]=v;LS.set(k,v);if((k==='wp_sched'||SYNC_X.indexOf(k)>=0)&&!SYNC_IN)syncSchedSoon();}
   function xGet(){var o={};SYNC_X.forEach(function(k){try{var v=localStorage.getItem(k);if(v!=null)o[k]=v;}catch(e){}});return o;}
   function xPut(o){if(!o)return;SYNC_X.forEach(function(k){if(typeof o[k]==='string'){try{localStorage.setItem(k,o[k]);}catch(e){}delete memStore[k];}});BUD=null;}

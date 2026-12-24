@@ -86,3 +86,19 @@ p,.tx,.bul li,.dl dd{text-wrap:balance}
 .er button.g{height:40px;font-size:13px}.star button{width:30px}
 .li .h em{margin-left:6px}.p>.sgm button{flex:1;text-align:center}.hr .no{display:grid;place-items:center;font-size:12px;color:var(--sub)}
 .dl dd,.dl dd p{text-wrap:pretty}
+
+/* 항공 (12/24) */
+h2 small{font-size:12px;font-weight:400;color:var(--sub);margin-left:6px}
+.sh{padding:12px 16px 4px;font-size:13px;color:var(--sub);font-weight:600}
+.fsum{margin-top:2px}.fsum th{font-size:12px;color:var(--sub);text-align:right!important}.fsum th:first-child{text-align:left!important}.fsum td:not(:first-child){text-align:right;white-space:nowrap}.fsum .sm td{font-weight:650;border-bottom:0}
+.flr{display:grid;grid-template-columns:74px 1fr auto;gap:10px;align-items:center;width:100%;min-height:52px;padding:6px 0 6px 10px;border-bottom:1px solid var(--ln);border-left:3px solid transparent;text-align:left;background:#fff}
+.flr.on{border-left-color:var(--ink);background:var(--gr)}.flr .t{font-size:14px;line-height:1.25}.flr .t small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.flr p b{display:block;font-weight:600}.flr p span{display:block;color:var(--sub);font-size:12px}.flr .pr{white-space:nowrap;font-size:13.5px;padding-right:2px}
+.tg{font-style:normal;font-size:12px;font-weight:650;color:var(--blue);margin-left:4px}
+.fs{display:grid;grid-template-columns:1fr 172px;gap:10px;align-items:center;min-height:52px;border-bottom:1px solid var(--ln)}.fs span b{display:block;font-weight:600}.fs span small{color:var(--sub);font-size:12px}.fs select.in{height:38px}
+.fs.al{margin:6px 16px 0;grid-template-columns:1fr auto;border-top:1px solid var(--ln)}
+
+/* 서류함 (12/24) */
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{height:32px;padding:0 10px;border:1px solid var(--ln);border-radius:4px;font-size:12.5px;white-space:nowrap;background:#fff}.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:650}
+.dc{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;min-height:52px;padding:6px 0;border-bottom:1px solid var(--ln)}.dc p span{display:block;color:var(--sub);font-size:12px}.dcb{display:flex;gap:4px;align-items:center}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(22,24,29,.88);display:grid;place-items:center;gap:12px;padding:16px}.lb img{max-width:100%;max-height:78vh;background:#fff}.lb .btn{background:#fff}
