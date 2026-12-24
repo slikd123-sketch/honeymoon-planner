@@ -12,7 +12,7 @@ const I={
  star:'<path d="M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6L12 17.100 6.700 20l1.100-6L3.400 9.800l6-.8z"/>',
  copy:'<path d="M9 9h11v11H9zM5 15H4V4h11v1"/>',
  grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3.2"/>',
- up:'<path d="M6 15l6-6 6 6"/>',dn:'<path d="M6 9l6 6 6-6"/>'};
+ up:'<path d="M6 15l6-6 6 6"/>',lt:'<path d="M15 6l-6 6 6 6"/>',rt:'<path d="M9 6l6 6-6 6"/>',dn:'<path d="M6 9l6 6 6-6"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 const man=n=>(n>=1e7?Math.round(n/1e4):Math.round(n/1e3)/10).toLocaleString('ko-KR')+'만원';

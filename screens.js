@@ -72,7 +72,7 @@ function dayBody(i,ed){
  ${ISL.includes(i)?`<h2>5박 동안 쓰는 무료 횟수</h2><div class="p qt">${q('Alif 아시안','alif',2)}${q('Thaana 지중해','thaana',2)}${q('Bubble 수중','bubble',1)}${q('그룹 투어','tour',2)}</div><h2>저녁 옷차림</h2><p class="p">긴바지와 셔츠. 수영복과 민소매는 못 들어가요.</p>`:''}`}
 
 /* ── 리조트 ── */
-const RN=[['rooms','방'],['food','식당'],['tours','투어'],['perks','포함'],['arrive','가는 길'],['night','첫날 밤']];
+const RN=[['rooms','방'],['cmp','비교'],['food','식당'],['tours','투어'],['perks','포함'],['arrive','가는 길'],['night','첫날 밤']];
 const RESN=[['Fili','뷔페','무료'],['Alif','아시안','무료 2번'],['Thaana','지중해','무료 2번'],['Baa','수영장 바','무료'],['Raagu','선셋 바','무료'],['Hatharu Dhan','24시간 카페','무료'],['Bubble','수중 식당','특전 1번'],['Sukun','데판야키','$90'],['Raa','와인 셀러','$90']];
 const cut=s=>s.replace(/ · /g,', ');
 const RES={
@@ -82,9 +82,10 @@ const RES={
   <div style="height:10px"></div><div class="ph3">${im('mey00','비치풀빌라')}${im('mey08','비치풀빌라 수영장')}${im('mey05','비치풀빌라 침실')}</div><div class="rh"><b>비치풀빌라 2박</b><span>모래사장 앞, 개인 수영장</span></div>
   <div class="ph3 two">${im('mey01','슬라이드 빌라')}${im('mey02','위에서 본 슬라이드 빌라')}</div><div class="rh"><b>워터풀빌라 위드 슬라이드 2박</b><span>바다로 미끄럼틀</span></div>
   <div class="ph3 two">${im('mey03','워터풀빌라')}${im('mey14','수상 빌라 길')}</div><div class="rh"><b>워터풀빌라 1박</b><span>바다 위, 개인 수영장</span></div>
-  ${table([['계약','팜투어, 12월 12일'],['값',`두 사람 $${RESORT.toLocaleString()}`],['식사','프리미엄 올인클루시브'],['가는 법','수상비행기 35분, 왕복 포함'],['방 옮기는 시간','버틀러에게 확인']])}`},
+  <h2>투숙객이 찍은 사진 ${rs('meyyafushi').ggal.length}장</h2>${gal('mgg',rs('meyyafushi').ggal,'sm')}
+  <h2>계약</h2>${table([['계약','팜투어, 12월 12일'],['값',`두 사람 $${RESORT.toLocaleString()}`],['식사','프리미엄 올인클루시브'],['가는 법','수상비행기 35분, 왕복 포함'],['방 옮기는 시간','버틀러에게 확인']])}`},
  food(){const r=FOOD[V.rest],n=RESN[V.rest];
-  return `<h2>식당 9곳</h2><div class="g3">${RESN.map((x,j)=>`<button data-a="rest" data-j="${j}" aria-pressed="${V.rest===j}"><b>${x[0]}</b><span class="${/2번|1번/.test(x[2])?'free':''}">${x[2].startsWith('$')?'1인 '+x[2]:x[2]}</span></button>`).join('')}</div>
+  return `${gal('mfd',rs('meyyafushi').gal.filter(x=>/레스토랑|바$|디너|석양/.test(x[1])))}<h2>식당 9곳</h2><div class="g3">${RESN.map((x,j)=>`<button data-a="rest" data-j="${j}" aria-pressed="${V.rest===j}"><b>${x[0]}</b><span class="${/2번|1번/.test(x[2])?'free':''}">${x[2].startsWith('$')?'1인 '+x[2]:x[2]}</span></button>`).join('')}</div>
   <div class="rh" style="padding:16px 16px 6px"><b>${n[0]}</b><span>${n[1]}, ${n[2].startsWith('$')?'1인 '+n[2]:n[2]}</span></div>
   ${dl([['시간',r.h],['메뉴',r.m],['따로 내는 것',r.p],['예약',[3,4,5].includes(V.rest)?'':'전날 21:00까지 리조트 앱에서'],['저녁 옷',[0,1,2,6].includes(V.rest)?'긴바지와 셔츠':''],['좋았대요',r.g],['아쉬웠대요',r.b]])}
   <h2>특별한 식사</h2>${table([['플로팅 조식','2인','$320'],['로맨틱 비치 디너 자리','2인','$160'],['비치 디너 코스','1인','$140~190'],['바다 위 디너 자리','2인','$130']])}<h2>마실 것</h2>${bul(['Baa, Raagu, Sky Lounge에서 10:00부터 23:00까지 무료','칵테일, 와인, 맥주, 샴페인, 주스','방 미니바는 하루 한 번 채워 줘요'])}`},
@@ -99,12 +100,15 @@ const RES={
   <h2>따로 돈 드는 것</h2>${table([['그린택스','1인 1박','$12'],['Sukun, Raa','1인','$90'],['플로팅 조식','2인','$320'],['유료 투어','1인','$30부터'],['스파 연장 15분','1인','$30'],['생코코넛','1개','$8']])}<p class="tx">그린택스가 견적에 들어 있는지는 팜투어에 확인해야 해요. 정산은 떠나기 전날 밤에 해요.</p>
   <h2>내는 순서</h2>${table(C.pay.map(p=>[p[0],cut(p[1].replace(/ \(.*/,'').replace('여권 사본 필요 · 항공사 기한 안','여권 사본 필요').replace(' · 문자·메일로 안내',''))]))}`},
  arrive(){const T=['여권, 귀국편, IMUGA QR','짐표 사진 찍어 두기','술과 전자담배는 안 돼요','호텔 직원이 팻말 들고 기다려요'];
-  return `<h2>10/11 밤, 말레 공항</h2>${dl([['내리기','10분에서 20분'],['입국 심사',['15분에서 30분, 몰리면 90분까지',T[0]]],['짐 찾기',['10분에서 30분',T[1]]],['세관',['5분에서 10분',T[2]]],['숙소 차',['5분에서 15분',T[3]]]])}
+  return `<h2>10/11 가는 날</h2><ol class="tl">${D.mv.tl.slice(0,4).concat([['23시쯤','공항 근처 호텔','입국 30분~1시간, 차 15분']]).map(x=>`<li><time>${esc(x[0])}</time><b>${esc(x[1])}</b><span>${esc(x[2])}</span></li>`).join('')}</ol>
+  <h2>10/11 밤, 말레 공항</h2>${dl([['내리기','10분에서 20분'],['입국 심사',['15분에서 30분, 몰리면 90분까지',T[0]]],['짐 찾기',['10분에서 30분',T[1]]],['세관',['5분에서 10분',T[2]]],['숙소 차',['5분에서 15분',T[3]]]])}
   <h2>10/12 아침, 섬으로</h2>${dl([['체크인',['도착홀 수상비행기 카운터','넘는 짐은 1kg에 $5, 가방 하나 32kg까지']],['버스','수상비행기 터미널까지 10분쯤'],['라운지',['보통 1시간에서 2시간','길면 3시간에서 4시간도 기다려요']],['비행','35분. 낮에만 떠요'],['도착','체크인은 보통 14:00 이후']])}
   <h2>입국 규칙</h2>${bul(['IMUGA 신고는 도착 96시간 안에, 한 사람에 한 건','술, 돼지고기, 전자담배는 못 가져가요','면세점 술도 압수돼요','말레 시내에서는 어깨와 다리를 가려요','산호와 조개는 가져오지 않아요','콘센트는 230V, D와 G타입'])}
-  <h2>10/17 아침, 돌아갈 때</h2>${dl([['섬 출발','08:30에서 09:30쯤, 전날 저녁에 알려줘요'],['공항','출발 3시간 전에 열려요'],['마감','카운터는 보통 출발 60분 전']])}`},
+  <h2>10/17 아침, 돌아갈 때</h2>${dl([['섬 출발','08:30에서 09:30쯤, 전날 저녁에 알려줘요'],['공항','출발 3시간 전에 열려요'],['마감','카운터는 보통 출발 60분 전']])}
+  ${mvInfo()}`},
  night(){const H=D.night1,c=(l,f)=>`<tr><th>${l}</th>${H.map(h=>`<td class="${S.night===h.id?'on':''}">${f(h)}</td>`).join('')}</tr>`,w=n=>`<span class="m">${Math.round(n/1e3)/10}만</span>`;
   return `<h2>10/11 첫날 밤 숙소</h2><table class="tb cmp"><tr><th></th>${H.map(h=>`<td class="${S.night===h.id?'on':''}"><img src="${h.img}" alt="${esc(h.ko)}"></td>`).join('')}</tr>${c('이름',h=>`<b>${esc(h.ko.replace(' 훌후말레','').replace('호텔 ','').replace(' 호텔',''))}</b>`)}${c('기본 방',h=>w(h.rooms[0].krw))}${c('바다 방',h=>w(h.rooms[1].krw))}${c('아침',h=>/^조식 포함/.test(h.rooms[0].meal)?'포함':'확인')}${c('평점',h=>h.score)}${c('후기',h=>h.reviews.toLocaleString()+'개')}${c('공항 차',()=>'무료')}${c('공항까지',()=>'15분')}${c('취소',h=>/10-04/.test(h.rooms[0].cancel)?'10/4 전':'10/11 전')}${c('',h=>`<button class="sbtn ${S.night===h.id?'on':''}" data-a="night" data-k="${h.id}">${S.night===h.id?'골랐어요':'고르기'}</button>`)}</table><p class="tx">두 사람 1박, 세금 포함. 12월 4일 아고다 값이에요.</p>
+  ${H.map(h=>`<h2>${esc(h.ko.replace(' 훌후말레','').replace('호텔 ','').replace(' 호텔',''))} 사진 ${h.gal.length+h.ggal.length}장</h2>${gal('n1'+h.id,h.gal.concat(h.ggal),'sm')}${h.good.length?`<div class="gb" style="padding-top:10px"><div><h3>좋았대요</h3><ul>${h.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>아쉬웠대요</h3><ul>${h.bad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`:''}`).join('')}
   <h2>예약할 때</h2>${bul(['도착 편명과 21:50 도착을 미리 알리기','그린택스는 체크인할 때 따로 내요','다음 날 아침 일찍 공항으로 가요'])}<div class="p" style="display:flex;gap:6px;padding-top:8px">${H.map(h=>`<a class="btn" style="flex:1;padding:0 4px;font-size:12px" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.ko.replace(' 훌후말레','').replace('호텔 ','').replace(' 호텔',''))} 보기</a>`).join('')}</div>`}};
 
 /* ── 싱가포르 ── */
@@ -113,21 +117,26 @@ const SLN={'7am':'18일 오전','7pm':'18일 오후','8am':'19일 오전','8pm':
 const put=(id,n,ks)=>{const at=ks.find(k=>slot(k)===n);return pk(id,[['','빼기'],...ks.map(k=>[k,SLN[k]])],at||'',n,at?SLN[at].replace('일 ','일'):'넣기')};
 const SGS={
  hotel(){const h=pick(D.sgh,V.hotel||S.sg)||pick(D.sgh,'prmb')||D.sgh[0],ps=x=>x.rooms[0].night*3;
-  return `<div class="big">${h.img?`<img src="${h.img}" alt="${esc(h.ko)}">`:''}<div><b>${esc(h.ko)}</b><span class="m">3박 ${man(ps(h))}</span></div></div>
-  ${dl([['위치',cut(h.area)+', 공항에서 '+h.ap],['방',h.rooms.slice(0,2).map(r=>`${r.room.replace(' / ',', ')} ${man(r.night*3)}`)],['좋았대요',h.good.slice(0,3)],['아쉬웠대요',h.bad.slice(0,2)],['허니문',h.hm.slice(0,2)]])}
+  return `${h.gal&&h.gal.length?`<div class="rh" style="padding:14px 16px 8px"><b>${esc(h.ko)}</b><span class="m">3박 ${man(ps(h))}</span></div>${gal('sg'+h.id,h.gal)}`:`<div class="big">${h.img?`<img src="${h.img}" alt="${esc(h.ko)}">`:''}<div><b>${esc(h.ko)}</b><span class="m">3박 ${man(ps(h))}</span></div></div>`}
+  ${dl([['위치',cut(h.area)+', 공항에서 '+h.ap],['방',h.rooms.slice(0,2).map(r=>`${r.room.replace(' / ',', ')} ${man(r.night*3)}`)],['좋았대요',h.good.slice(0,3)],['아쉬웠대요',h.bad.slice(0,2)],['허니문',h.hm.slice(0,2)],['포함',(h.inc||[]).map(x=>`${x[0]}: ${x[1]}`)],['식당',(h.dine||[]).map(x=>`${x[0]}: ${x[1]}`)],['팁',h.tip||[]]])}
   <div class="p" style="padding-top:10px"><button class="btn w100 ${S.sg===h.id?'':'k'}" data-a="sg" data-k="${h.id}">${S.sg===h.id?'골랐어요. 누르면 취소':'이 호텔로 고르기'}</button></div>
   <h2>10곳, 싼 순서</h2>${D.sgh.map(x=>`<button class="hr" data-a="hot" data-k="${x.id}" aria-pressed="${x.id===h.id}">${x.img?`<img src="${x.img}" alt="">`:'<s class="no">사진 없음</s>'}<p><b class="h">${esc(x.ko)}</b><span>${esc(cut(x.area))}, ${esc(x.ap)}</span></p><b class="m ${S.sg===x.id?'r':''}">${man(ps(x))}</b></button>`).join('')}<p class="tx">기본 방 3박, 두 사람 세금 포함. 12월 13일 아고다 값이에요.</p>`},
- see(){return `<div class="big" style="height:150px">${im('sg_gbb','가든스 바이 더 베이')}<div><b>볼 곳 22곳</b><span>18일, 19일에 넣기</span></div></div><div class="ft">${['전체','무료','낮','밤','실내'].map(k=>`<button data-a="see" data-k="${k}" aria-pressed="${V.see===k}">${k}</button>`).join('')}</div><div class="bx">${SEE.map((x,j)=>[x,j]).filter(([x])=>V.see==='전체'||x[2]===V.see||x[3]===V.see).map(([x,j])=>`<div class="li"><p><b class="h">${x[0]}</b><span>${x[1]}, ${x[2]}</span></p>${put('see-'+j,x[0],['7am','7pm','8am','8pm'])}</div>`).join('')}</div><p class="tx">비 오는 날이 한 달에 15일이에요. 오후에는 실내, 저녁에는 야외가 좋아요.</p>`},
+ see(){D.areas.forEach((a,i)=>GL['ar'+i]=a.ph);return `<h2>동네 ${D.areas.length}곳</h2><div class="gl ac">${D.areas.map((a,i)=>`<button class="gi" data-a="gl" data-g="ar${i}" data-j="0" aria-label="${esc(a.n)} 사진 보기">${a.ph[0]?`<img src="${esc(a.ph[0][0])}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}<span><b>${esc(a.n)}</b><br>${esc(cut(a.best||''))}</span></button>`).join('')}</div>
+ <h2>볼 곳 22곳</h2><div class="ft">${['전체','무료','낮','밤','실내'].map(k=>`<button data-a="see" data-k="${k}" aria-pressed="${V.see===k}">${k}</button>`).join('')}</div><div class="bx">${SEE.map((x,j)=>[x,j]).filter(([x])=>V.see==='전체'||x[2]===V.see||x[3]===V.see).map(([x,j])=>`<div class="li th">${thumb('se'+j,(D.see[j].ph||[]).map(u=>[u,x[0]]))}<p><b class="h">${x[0]}</b><span>${x[1]}, ${x[2]}</span></p>${put('see-'+j,x[0],['7am','7pm','8am','8pm'])}</div>`).join('')}</div>
+ ${sgMore()}`},
  eat(){const ty=['전체',...new Set(D.eats.map(e=>e.type))],pr=e=>{const p=e.prices.find(x=>!/확인 못|미공개|없음|참고만/.test(x.price)&&!/워크숍|와인 페어링|업그레이드/.test(x.dish)),c=x=>x.replace(/\s*\(.*/,'').replace(/ \/ .*/,'').replace(/^(약|1인) /,'').replace(' 1,200g 이상','').replace('말차 익스프레션 ','');return p?c(p.dish)+' '+c(p.price):c(e.dishes[0])};
-  return `<div class="big" style="height:150px">${im('sg_crab','칠리크랩')}<div><b>먹을 곳 ${D.eats.length}곳</b><span>18일, 19일에 넣기</span></div></div><div class="ft">${ty.map(k=>`<button data-a="eatf" data-k="${esc(k)}" aria-pressed="${V.eat===k}">${esc(k)}</button>`).join('')}</div><div class="bx">${D.eats.map((e,j)=>[e,j]).filter(([e])=>V.eat==='전체'||e.type===V.eat).map(([e,j])=>{const off=[7,8].filter(i=>shut(e,(i+1)%7)).map(i=>DAYS[i].n+'일');return `<div class="li"><p><b class="h">${esc(eatName(e))}${off.length?`<em class="r">${off.join(', ')} 휴무</em>`:''}</b><span>${esc(e.area.replace(/\(.*/,''))}, ${esc(pr(e))}</span></p>${put('eat-'+j,eatName(e),['7l','7d','8l','8d'])}</div>`}).join('')}</div>`},
- move(){return `<h2>공항에서 시내로</h2>${table([['MRT','30~35분','S$2.27쯤'],['택시','30분','S$25~45에 할증'],['그랩','20~40분','S$25~40'],['버스 36번','60~90분','S$2.10~2.50']])}<p class="tx">21:05에 도착하면 MRT 막차가 23:18이에요. 택시는 밤 할증이 붙어요.</p>
+  return `<h2>꼭 먹어볼 것 ${D.dish5.length}가지</h2>${gal('dish',D.dish5.map(d=>d.ph[0]?[d.ph[0][0],d.t]:null).filter(Boolean))}${table(D.dish5.map(d=>[d.t,d.price.split(', ')[0].replace(/\s*\(.*$/,'').replace(/^.*?(S\$)/,'$1').replace(/\+\+.*/,'++')]))}
+ <h2>먹을 곳 ${D.eats.length}곳</h2><div class="ft">${ty.map(k=>`<button data-a="eatf" data-k="${esc(k)}" aria-pressed="${V.eat===k}">${esc(k)}</button>`).join('')}</div><div class="bx">${D.eats.map((e,j)=>[e,j]).filter(([e])=>V.eat==='전체'||e.type===V.eat).map(([e,j])=>{const off=[7,8].filter(i=>shut(e,(i+1)%7)).map(i=>DAYS[i].n+'일');return `<div class="li th">${thumb('ea'+j,e.ph)}<p><b class="h">${esc(eatName(e))}${off.length?`<em class="r">${off.join(', ')} 휴무</em>`:''}</b><span>${esc(e.area.replace(/\(.*/,''))}, ${esc(pr(e))}</span></p>${put('eat-'+j,eatName(e),['7l','7d','8l','8d'])}</div>`}).join('')}</div>
+ <h2>식당에서</h2>${dl(D.dine_tips.filter(x=>!/규칙/.test(x[0])).slice(0,4).map(x=>[x[0],x[1].split(/(?<=요\.)\s/)[0].replace(/\.$/,'')]))}`},
+ move(){return `<h2>10/20 마지막 날</h2>${dl(D.s4.last.map(x=>[x[0],[x[1],x[2]]]))}
+ <h2>공항에서 시내로</h2>${table([['MRT','30~35분','S$2.27쯤'],['택시','30분','S$25~45에 할증'],['그랩','20~40분','S$25~40'],['버스 36번','60~90분','S$2.10~2.50']])}<p class="tx">21:05에 도착하면 MRT 막차가 23:18이에요. 택시는 밤 할증이 붙어요.</p>
   <h2>시내에서</h2>${dl([['MRT',['S$1.28에서 2.57','쓰던 비자, 마스터 카드로 바로 찍어요','해외 카드는 하루 S$0.60이 더 붙어요']],['택시','기본 S$4.60부터'],['그랩','앱에서 값을 먼저 보고 불러요']])}
   <h2>돈</h2>${dl([['환율',`S$1에 ${won(FX.SGD)}`],['카드','대부분 돼요. 호커센터는 현금 챙기기'],['++','봉사료 10%와 세금 9%가 더 붙는다는 뜻'],['세금 환급',['같은 가게에서 S$100 이상 사면 돼요','여권 실물이 필요해요','창이공항 기계에서 신청해요']],['팁','거의 안 줘요']])}`},
  entry(){return `<h2>입국 준비</h2>${dl([['비자','없이 최대 90일'],['여권','6개월 이상 남기기'],['입국 신고',['SG Arrival Card, 무료','10월 15일부터 17일 사이에 내요','MyICA 앱이나 ICA 공식 사이트']],['입국 심사','자동출입국을 바로 쓸 수 있어요'],['귀국편','인천행 전자항공권 저장해 두기']])}<h2>가져가면 안 돼요</h2>${dl([['전자담배','가지고만 있어도 벌금 최대 S$10,000'],['껌','못 가져가요'],['담배','한 갑도 신고하고 세금을 내요'],['술','1인 2리터까지 면세']])}<h2>10월 날씨</h2>${table([['낮 최고','31.8도'],['밤 최저','25.0도'],['비 오는 날','한 달 15일']])}<h2>급할 때</h2>${sos(0)}`}};
 
 /* ── 준비 ── */
 const DN=[['todo','할 일'],['flights','항공'],['budget','예산'],['docs','서류'],['bag','짐'],['memory','기록'],['tools','도구']];
-const sos=mv=>table(mv?[['긴급 전화','안 되면 119','911'],['구급차','말레 근처','102']]:[['경찰','','999'],['구급차, 소방','','995'],['한국대사관','낮','+65 6256 1188'],['한국대사관','밤, 주말','+65 9654 3528']]);
+const sos=mv=>table(mv?[['통합 긴급','경찰, 구급, 소방','911'],['경찰','911 안 될 때','119'],['구급차','말레 근처','102'],['해안경비대','바다 사고','191'],['한국대사관','스리랑카 겸임','+94 11 269 9036'],['영사콜센터','24시간','+82 2 3210 0404']]:[['영사콜센터','24시간','+82 2 3210 0404'],['경찰','','999'],['구급차, 소방','','995'],['한국대사관','낮','+65 6256 1188'],['한국대사관','밤, 주말','+65 9654 3528']]);
 const fxBox=k=>`<div class="p" style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center"><input class="in" id="fx1" inputmode="decimal" data-fx="${k}" value="100" aria-label="${k==='USD'?'달러':'싱가포르 달러'}"><p><b id="fx1o" style="font-size:17px">${won(100*FX[k])}</b><br><span class="g">${k==='USD'?'미국 달러':'싱가포르 달러'}, 1에 ${won(FX[k])}</span></p></div>`;
 const expBox=mv=>{const t=S.exp.reduce((a,x)=>a+x.krw,0);return `<form class="f" data-f="exp" style="padding-top:0"><input class="in" id="exn" name="n" aria-label="어디에" placeholder="어디에"><input class="in" id="exa" name="a" inputmode="decimal" required aria-label="금액" placeholder="금액" style="flex:0 0 74px"><select class="in" id="exc" name="c" aria-label="돈 종류" style="flex:0 0 72px"><option>USD</option><option ${mv?'':'selected'}>SGD</option><option>KRW</option></select><button class="btn">적기</button></form>${S.exp.length?`<div class="bx">${S.exp.map((x,j)=>`<div class="li"><p><b class="h">${esc(x.n||'이름 없음')}</b></p><div style="display:flex;align-items:center"><b class="m">${won(x.krw)}</b>${xb('delexp',j,x.n)}</div></div>`).join('')}<div class="li"><h3>합계</h3><b class="m" style="font-size:15px">${won(t)}</b></div></div>`:''}`};
 const memBox=()=>{const i=V.mem,m=S.mem[i]||{};return `<div class="mo" role="group" aria-label="날짜">${DAYS.map((d,j)=>{const q=S.mem[j]||{},p=(q.p||[])[0];return `<button data-a="mem" data-j="${j}" aria-pressed="${i===j}" style="--c:${stayColor(j)}" aria-label="${d.d} 기록">${p?`<img src="${p}" alt="">`:''}<b>${d.n}</b><span>${q.s?'별 '+q.s:q.t?'적음':''}</span></button>`}).join('')}</div>
@@ -305,5 +314,64 @@ Promise.all([['말레',4.1755,73.5093],['싱가포르',1.2903,103.8519]].map(p=>
  const ex=LJ('wp_exp',[]);if(Array.isArray(ex)&&!S.exp.length)ex.forEach(x=>{const r=x.c==='KRW'?1:FX[x.c]||(x.c==='MVR'?FX.USD/15.4:0);if(x.a&&r){S.exp.push({n:x.k||'예전 기록',krw:Math.round(x.a*r)});n++}});
 }catch(e){}S.imp=1;S.impn=n;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}})();
 setTimeout(pull,300);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()});
+
+/* ── 사진 넘겨보기 ── */
+const GL={};
+const gal=(k,L,c='')=>{if(!L||!L.length)return '';GL[k]=L;return `<div class="gl ${c}" aria-label="사진 ${L.length}장">${L.map((x,j)=>`<button class="gi" data-a="gl" data-g="${k}" data-j="${j}" aria-label="${esc(x[1]||'사진')} 크게 보기"><img src="${esc(x[0])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><span>${esc(x[1]||'')}</span>${j===0?`<em>${L.length}장</em>`:''}</button>`).join('')}</div>`};
+A.gl=b=>{const L=GL[b.dataset.g];if(!L)return;let j=+b.dataset.j,x0=null;const o=document.createElement('div');o.className='lbx';o.setAttribute('role','dialog');o.setAttribute('aria-label','사진 크게 보기');
+ o.innerHTML=`<img alt="" referrerpolicy="no-referrer"><p></p><button class="lx" aria-label="닫기">${ic('x')}</button><button class="lp" aria-label="이전 사진">${ic('lt')}</button><button class="ln" aria-label="다음 사진">${ic('rt')}</button>`;
+ const sh=()=>{o.querySelector('img').src=L[j][0];o.querySelector('p').textContent=`${L[j][1]||''}  ${j+1} / ${L.length}`},go=d=>{j=(j+d+L.length)%L.length;sh()};
+ const close=pop=>{o.remove();document.body.style.overflow='';removeEventListener('popstate',onp);removeEventListener('keydown',onk);if(!pop&&history.state&&history.state.lbx)history.back()},onp=()=>close(1),onk=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
+ o.onclick=e=>{if(e.target.closest('.ln'))go(1);else if(e.target.closest('.lp'))go(-1);else if(e.target.closest('.lx')||e.target===o)close()};
+ o.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});o.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
+ document.body.append(o);document.body.style.overflow='hidden';sh();try{history.pushState({lbx:1},'')}catch(_){}addEventListener('popstate',onp);addEventListener('keydown',onk);o.querySelector('.lx').focus()};
+
+/* ── 리조트 3곳 비교 ── */
+const rs=id=>D.res.find(r=>r.id===id)||{gal:[],ggal:[]};
+const RSN={meyyafushi:'메이야푸시',constance:'콘스탄스',fasmendhoo:'에메랄드'};
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const shrt=s=>String(s||'').replace(/^(허니문리조트 특전|리조트 허니문 특전[^:]*):\s*/,'').replace(/\s*\([^)]*\)/g,'').trim();
+const r5opt=r=>({P:r.rooms.filter(x=>x.p4),E:r.rooms.filter(x=>x.ex)});
+const r5=r=>{if(r.id==='meyyafushi')return {pp:C.alt.pp_usd,two:RESORT,disc:0};const {P,E}=r5opt(r),c=(S.c5||{})[r.id]||[0,0],a=P[c[0]]||P[0],e=E[c[1]]||E[0];if(!a||!e)return null;const pp=a.p4+e.ex,d=r.id==='fasmendhoo'&&D.n5&&D.n5.disc?D.n5.disc.usd:0;return {pp,two:pp*2,disc:d}};
+const rlab=x=>x.n.replace(/ 위드풀/g,' 풀')+(x.pl==='HBAI'?' 특가':'');
+RES.cmp=function(){V.cmp=V.cmp||'constance';const L=D.res,c=(l,f)=>`<tr><th>${l}</th>${L.map(r=>`<td class="${r.id==='meyyafushi'?'on':''}">${f(r)}</td>`).join('')}</tr>`,r=rs(V.cmp),p=r5(r);
+ return `<h2>리조트 3곳 비교</h2><table class="tb cmp rc"><tr><th></th>${L.map(r=>`<td class="${r.id==='meyyafushi'?'on':''}"><button data-a="cmpk" data-k="${r.id}" aria-label="${esc(r.ko)} 사진 보기" style="display:block;width:100%">${r.gal[0]?`<img src="${esc(r.gal[0][0])}" alt="" referrerpolicy="no-referrer">`:''}</button></td>`).join('')}</tr>
+ ${c('이름',r=>`<b>${RSN[r.id]}</b>${r.id==='meyyafushi'?'<br><em class="tg">확정</em>':''}`)}
+ ${c('5박 2인',r=>{const q=r5(r);return q?`<b class="m">${usd(q.two)}</b><br><span class="g m">${man(q.two*FX.USD)}</span>${q.disc?`<br><span class="bl m">할인 시 ${usd(q.two-q.disc)}</span>`:''}`:'확인 필요'})}
+ ${c('수상비행기',r=>esc((r.move||'').replace('수상비행기 ','')))}
+ ${c('식당',r=>r.dining.length+'곳')}${c('바',r=>r.bars+'곳')}
+ ${c('수영장',r=>(r.pool||'확인 필요').split(' + ').map(esc).join('<br>'))}${c('크기',r=>esc((r.size||'').split(' · ')[0]))}
+ ${c('리프',r=>esc(r.reef?r.reef.replace(/\s*\(.*\)/,''):'확인 필요'))}
+ ${c('개장',r=>esc(String(r.open||'').slice(0,4)))}
+ ${c('아고다',r=>`${r.score}<br><span class="g">후기 ${Number(r.reviews||0).toLocaleString()}</span>`)}
+ ${c('블로그',r=>r.posts.length+'개')}</table>
+ <div class="p" style="padding-top:18px">${sgm('cmpk',L.map(r=>[r.id,RSN[r.id]]),V.cmp).replace('class="sgm"','class="sgm w3"')}</div>
+ <h2>${RSN[r.id]} 사진 ${r.gal.length}장</h2>${gal('rg'+r.id,r.gal)}
+ <h2>투숙객이 찍은 사진 ${r.ggal.length}장</h2>${gal('rgg'+r.id,r.ggal,'sm')}
+ <h2>후기 요약</h2><div class="gb"><div><h3>좋았대요</h3><ul>${r.good.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>아쉬웠대요</h3><ul>${r.bad.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+ ${r.id==='meyyafushi'?`<h2>계약</h2>${table([['1인',usd(C.alt.pp_usd)],['2인',usd(RESORT)],['원화',man(RESORT*FX.USD)]])}`:(()=>{const {P,E}=r5opt(r),cc=(S.c5||{})[r.id]||[0,0];return `<h2>5박 가격 <small class="g">허니문리조트 ${esc(r.qdate||'')} 견적</small></h2>
+  <div class="bx"><div class="fs c5"><label for="c4${r.id}">4박 방</label><select class="in" id="c4${r.id}" data-c5="${r.id}.0">${P.map((x,i)=>`<option value="${i}" ${i===cc[0]?'selected':''}>${esc(rlab(x))} ${usd(x.p4)}</option>`).join('')}</select></div>
+  <div class="fs c5"><label for="c1${r.id}">1박 더</label><select class="in" id="c1${r.id}" data-c5="${r.id}.1">${E.map((x,i)=>`<option value="${i}" ${i===cc[1]?'selected':''}>${esc(rlab(x))} ${usd(x.ex)}</option>`).join('')}</select></div></div>
+  ${p?`<table class="tb fsum"><tr><td>1인</td><td class="m">${usd(p.pp)}</td></tr><tr><td>2인</td><td class="m"><b>${usd(p.two)}</b> <span class="g">${man(p.two*FX.USD)}</span></td></tr>${p.disc?`<tr><td>$${p.disc} 할인 시</td><td class="m"><b class="bl">${usd(p.two-p.disc)}</b> <span class="g">${man((p.two-p.disc)*FX.USD)}</span></td></tr>`:''}<tr><td>메이야푸시와 차이</td><td class="m">${(p.two-p.disc-RESORT)>0?'+':''}${usd(p.two-p.disc-RESORT).replace('$-','-$')}</td></tr></table>`:''}`})()}
+ ${r.hm.length?`<h2>허니문 특전</h2>${bul(r.hm.map(shrt))}`:''}
+ ${r.ai.length?`<h2>올인클에 들어 있는 것</h2>${bul(r.ai.map(shrt))}`:''}
+ ${r.promo.length?`<h2>1월 31일까지 예약하면</h2>${bul(r.promo.map(x=>shrt(x[1])))}`:''}
+ <h2>블로그 후기 ${r.posts.length}개</h2><div class="bx">${r.posts.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')).map(x=>`<a class="li pl" href="${esc(x.u)}" target="_blank" rel="noopener"><p><b class="h">${esc(shrt(x.v||x.t||'후기'))}</b><span>${esc((x.d||'').slice(2).replace(/-/g,'.'))}</span></p>${ic('rt')}</a>`).join('')}</div>
+ <div class="p" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:12px">${r.agoda?`<a class="btn" href="${esc(r.agoda)}" target="_blank" rel="noopener">아고다</a>`:''}${r.id==='fasmendhoo'?(D.pdfs||[]).map(x=>`<a class="btn" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} PDF</a>`).join(''):''}</div>`};
+A.cmpk=b=>{V.cmp=b.dataset.k;draw(1)};
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.c5)return;const [id,i]=t.dataset.c5.split('.');S.c5=S.c5||{};(S.c5[id]=S.c5[id]||[0,0])[+i]=+t.value;save();draw(1)});
+
+/* ── 사진 작은 칸 · 몰디브 정보 · 싱가포르 더 보기 ── */
+const thumb=(k,L)=>{if(!L||!L.length)return '<i class="tn0"></i>';GL[k]=L;return `<button class="tn" data-a="gl" data-g="${k}" data-j="0" aria-label="사진 ${L.length}장 보기"><img src="${esc(L[0][0])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><em>${L.length}</em></button>`};
+const tiles=L=>`<div class="tl3">${L.map(x=>`<div><span>${esc(x[0])}</span><b>${esc(x[1])}</b>${x[2]?`<small>${esc(x[2])}</small>`:''}</div>`).join('')}</div>`;
+const num=s=>{const m=/[\d.]+(?:~[\d.]+)?/.exec(String(s||''));return m?m[0]:''};
+function mvInfo(){const W=D.mv.wx||{};
+ return `<h2>한국인 후기 ${D.mv.kr.length}가지</h2><div class="bx">${D.mv.kr.map(r=>`<div class="kr"><p><b>${esc(r.t)}</b><em class="${/일치/.test(r.fit)?'bl':'g'}">${/일치/.test(r.fit)?'공식과 같아요':'후기에서만'}</em></p>${r.d.split(' · ').slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div>
+ <h2>10월 날씨</h2>${tiles([['기온',num(W.air_c)+'℃','낮 30, 밤 25'],['바다',num(W.sea_c)+'℃','수영하기 좋아요'],['비',num(W.rain_mm)+'mm','해마다 차이 커요'],['비 오는 날',num(W.rain_days)+'일','소나기 위주'],['해',num(W.sun_h)+'시간','하루'],['자외선','11+','매우 높음']])}
+ <h2>돈과 인터넷</h2>${tiles([['환율','15.42','$1에 루피야'],['결제','카드, 달러','루피야 거의 안 써요'],['팁','하루 $2~5','방 담당, 의무 아님'],['현금','$1, 5, 10','깨끗한 지폐'],['유심','$50','30일 100GB'],['와이파이','대개 무료','먼 빌라는 약해요']])}`}
+function sgMore(){const X=D.s4;return `<h2>10월 날씨</h2>${tiles(X.wx.map(x=>[x[1],x[2],x[3]]))}
+ <h2>비 올 때 실내 ${X.rainy.length}곳</h2>${table(X.rainy.map(x=>[x.t.replace(/\s*\(.*\)/,''),x.h,x.p.replace(/\s*\(.*\)/,'')]))}
+ <h2>쇼핑 ${X.shop.length}곳</h2>${table(X.shop.map(x=>[x.t,x.b.slice(0,2).join(', '),x.h]))}
+ <h2>기념품</h2>${table(X.souv.map(x=>[x[0],x[2],x[1].replace(/\s*\(.*\)/,'')]))}`}
 
 draw();
