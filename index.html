@@ -586,15 +586,9 @@ section.prepm #fl-cards ~ *,section.prepm #alert-card{display:none!important}sec
 </div>
 </div>
 
-<div style="margin:24px 20px 0;display:flex;flex-direction:column;gap:8px">
-<div style="font-size:11.5px;line-height:1.5;color:var(--muted)">이번 달 AI 사용량: 채팅 연결 후 표시 · 한도에 닿으면 재개 시점을 알려 드려요.</div>
-</div>
 
-<form style="position:sticky;bottom:calc(68px + env(safe-area-inset-bottom, 0px));padding:12px 20px;background:var(--card);border-top:1px solid var(--line);display:flex;gap:8px;align-items:center">
-<label for="ask" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">질문 입력</label>
-<input id="ask" type="text" placeholder="궁금한 것을 물어보세요" style="flex:1;min-width:0;height:48px;box-sizing:border-box;border:1px solid var(--line2);border-radius:10px;padding:0 12px;font-size:14px;font-family:inherit;color:var(--ink);background:var(--bg)">
-<button type="button" aria-label="보내기" style="flex:none;width:48px;height:48px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 3 11l7 3 3 7z"/></svg></button>
-</form>
+
+
 </section>
 </div>
 <div class="tabs">
@@ -4009,14 +4003,11 @@ body{letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;font-va
 #app .hm-g{border:0;border-radius:0;border-bottom:1px solid var(--line);padding:18px 20px!important;background:var(--card)}
 #app .hm-g:nth-child(odd){border-right:1px solid var(--line)}#app .hm-gi{color:var(--accent)}
 
-/* 아래: 묻기 칸과 메뉴를 어두운 한 덩어리로 */
+/* 아래: 메뉴를 어둡게 */
 .tabs{background:var(--bar);border-top:0}.tabs-inner{height:68px}
 .tabs a{color:#AEB8CA;font-size:12px}.tabs a[aria-current="page"]{color:#fff;font-weight:700}
 
 /* 다듬기 */
-form:has(#ask){background:var(--bar)!important;border-top:0!important;padding:10px 16px 6px!important}
-#ask{background:#343D52!important;border:0!important;color:#fff!important;border-radius:4px!important;height:44px!important}
-form:has(#ask) button{border-radius:4px!important;height:44px!important}
 #app .pl-card h3{margin:0 0 6px}
 #app .pl-card:not(.pl):not(.pl-card .pl-card){padding-bottom:18px!important}
 #app .fin-w>.pl-card.pl-card.agcard:not(.pl):not(.pl-card .pl-card){border:0!important;box-shadow:none!important;padding-top:10px!important}
@@ -4025,7 +4016,6 @@ form:has(#ask) button{border-radius:4px!important;height:44px!important}
 #app .mtiles a{border:0;border-top:1px solid var(--line2);background:none}
 #app .golink,#app .ty-doc{flex-direction:row!important;align-items:center;gap:10px}
 #app i.b2-p{background:var(--accent)}
-#ask::placeholder{color:#C3CBDA}
 #app .up{color:var(--accent)}
 #app .bxn{width:26px;height:auto;line-height:1.3;display:block;white-space:nowrap}
 #app .mkey>div{border:0;border-top:1px solid var(--line2);border-radius:0;background:none;padding:10px 0 8px}
@@ -4050,4 +4040,5 @@ form:has(#ask) button{border-radius:4px!important;height:44px!important}
 #app .sc-stay{background:var(--band)}:root[data-theme="dark"] #app .sc-stay{background:var(--seg)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #app .sc-stay,:root:not([data-theme="light"]) #app .fct-alt,:root:not([data-theme="light"]) #app .n5-r{background:var(--seg)!important}}
 #app .b2-seat .b2-f>span{flex:none}#app .b2-seat .b2-f>select{flex:1;width:auto;min-width:0;max-width:190px;margin-left:auto}
+#app .hbr{margin-top:8px}#app .ty-doc b{margin:0 8px 0 4px}
 </style><script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body></html>
