@@ -572,6 +572,17 @@
    "level": null,
    "typical": null,
    "left": 242
+  },
+  {
+   "d": "2026-12-26",
+   "t": "09:38",
+   "n_all": 0,
+   "all_airlines": [],
+   "min": null,
+   "prices": {},
+   "level": null,
+   "typical": null,
+   "left": 241
   }
  ],
  "flights": {
@@ -737,5 +748,5 @@
   }
  },
  "google_history": [],
- "updated": "2026-12-25 09:38"
+ "updated": "2026-12-26 09:38"
 }
